@@ -1,0 +1,317 @@
+@import url('https://fonts.googleapis.com/css2?family=Pppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    inset: 0;
+}
+
+body {
+    background-image: url(./img/back2.jpg);
+    min-height: 100vh; /* 🔥 غيرت من 80vh إلى 100vh */
+    min-width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    margin: 0;
+    align-content: center;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgb(0,0,0, 0.4);
+}
+
+section {
+    backdrop-filter: blur(8px);
+    position: relative;
+    width: 800px;
+    min-height: 400px;  
+    padding-bottom: 30px;
+    border-radius: 10px;
+    margin-top: 50px;
+    z-index: 999;
+    margin-left:auto ;
+    margin-right: auto;
+}
+
+@media (min-width:601px) and (max-width: 850px) {
+    section {
+        width: 95%; 
+        margin: 60px 10px; 
+    }
+    
+    .name {
+        width: 300px; 
+    }
+}
+
+@media (max-width: 600px) {
+    section {
+        width: 98%;
+        margin: 55px 5px;
+        inset: 0;
+    }
+    
+    .name {
+        width: 200px; 
+    }
+    
+    .card {
+        max-width: 95%; 
+    }
+    
+    .icon {
+        margin-right: 10px; 
+    }
+    
+    .btn-00 {
+        margin-right: 15px; 
+    }
+    .btn-add {
+        height: 25px;
+        width: 25px;
+        font-size: 22px;
+    }
+    #input {
+        width: 220px;
+        font-size: 19px;
+    }
+}
+
+/* باقي الكود كما هو */
+header {
+    /* position: absolute; */
+    width: 100%;
+    height: 45px;
+    background: linear-gradient(90deg,rgb(0, 0, 0),rgb(43, 18, 18)) ;
+    text-align: center;
+    padding-top:5px;
+    border-radius: 10px;
+    padding-top: 5px;
+}
+
+header p {
+    display: inline;
+    font-size: 25px;
+    font-weight: 400;
+    align-items: center;
+    height: 100%;
+    left: 25px;
+    top: 5px;
+    position: relative;
+    color: white;
+}
+
+header button {
+    float: right;
+    height: 30px;
+    width: 30px;
+    border-radius: 50%;
+    margin-right: 20px;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(0, 0, 0);
+    color: white;
+    top: 2px;
+    position: relative;
+}
+
+#main {
+    min-width: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-top: 80px;
+    margin-left: 30px;
+}
+
+.card {
+    max-width: 90%;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: aliceblue;
+    margin-top: 15px;
+    border-radius: 15px;
+    transition: 0.5s;
+}
+
+.card:hover{
+    box-shadow: 1px 1px 20px rgb(255, 0, 0);
+    scale: 1.02;
+}
+
+.name {
+    font-size: 23px;
+    margin-left: 15px;
+    cursor: pointer;
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+    line-height: 20px;
+}
+
+.name-project {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 23px;
+}
+
+.card.done {
+    background-color: rgb(43, 255, 124);
+}
+.card.done:hover {
+    box-shadow: 1px 1px 20px rgb(78, 241, 13);
+}
+.card.notdown {
+    background-color: aliceblue;
+}
+
+.date {
+    border: none;
+    background-color: transparent;
+    font-size: 12px; 
+    width: 150px;
+}
+
+.icon {
+    display: flex;
+    flex-direction: row;
+    transition: 1s;
+}
+
+.btn-00 {
+    margin-right: 25px;
+    height: 30px;
+    width: 30px;
+    border-radius: 50%;
+    font-size: 15px;
+    cursor: pointer;
+    padding: auto;
+}
+
+.fa-xmark {
+    display: none;
+}
+
+.fa-xmark.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 1s;
+}
+
+.fa-xmark.active:hover{
+    background-color: rgb(255, 54, 54);
+}
+
+.fa-check {
+    display: none;
+}
+
+.fa-check.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 1s;
+}
+
+.fa-check.active:hover{
+    background-color: rgb(43, 255, 43);
+}
+
+.icon i {
+    transition: 1s;
+}
+
+.icon i.active{
+    transform: rotate(360deg);
+}
+
+.fa-pen-to-square {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fa-pen-to-square:hover{
+    background-color: rgb(72, 72, 255);
+}
+
+.fa-delete-left {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fa-delete-left:hover{
+    background-color: red;
+}
+.input00 {
+    display: none;
+}
+.input00.active {
+    max-width: 90%;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: aliceblue;
+    margin-top: 15px;
+    border-radius: 15px;
+    transition: 0.5s;
+    margin-left: 30px;
+}
+
+.input00.active{
+    box-shadow: 1px 1px 10px rgb(255, 0, 0);
+}
+.input00.active:hover{
+    scale: 1.01;
+}
+#input {
+    font-size: 23px;
+    background-color: aliceblue;
+    width: 300px;
+    height: 40px;
+    border: none;
+    margin-left: 15px;
+    outline: none;
+}
+.btn-add {
+    position: relative;
+    height: 30px;
+    width: 30px;
+    font-size: 25px;
+    border-radius: 50%;
+    margin-right: 20px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(82, 15, 15);
+    color: white;
+}
